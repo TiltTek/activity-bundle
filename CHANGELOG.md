@@ -1,8 +1,22 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/activity-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.2-alpha - 2026-12-08
+
+### Changed
+
+- `DbalActivityLog` given no clock ages a gap on Symfony's global clock, `Clock::get()`, no longer on the system's.
+  `symfony/clock` moves from the development requirements to the requirements.
+
+### Fixed
+
+- `tilttek:activity:rebuild --since` reads a date without an offset in UTC, the time zone of the journal, no longer in
+  PHP's: under America/Toronto, `--since=2026-11-02` left out the entries of the first five hours of that day.
 
 ## 0.2.1-alpha - 2026-11-24
 

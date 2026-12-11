@@ -6,6 +6,27 @@ All notable changes to `tilttek/activity-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.3-alpha - 2026-12-11
+
+### Added
+
+- `rules`: what the journal trusts of each verb, by pattern — `source`, `min`, `max`, `measure`, `max_step` —, checked
+  when the container is compiled.
+- `out_of_play` and the tag `tilttek_activity.out_of_play`: the members who earn nothing and appear in no ranking,
+  given to the `Journal` and the `Projector` through the public `OutOfPlay` service.
+- `webhooks`: subscriptions told of the gestures of chosen verbs, sent by `Infrastructure\Webhook\ActivityWebhooks` as
+  signed `SendWebhookMessage`s of Symfony's Webhook component on a Messenger bus, with a body of identifiers that
+  follows Standard Webhooks; each member's consent asked through `WebhookConsent`, which no one gives by default.
+- `tilttek:activity:export-configuration` and `tilttek:activity:import-configuration`: the verbs, rules and
+  subscriptions carried from a test site to the live one as JSON; the import lists the differences, gives the YAML
+  that declares the same, and fails on a difference with `--check`.
+- `DbalActivityLog::highestQuantity()`.
+- `symfony/remote-event`, `symfony/webhook` and `symfony/yaml` in the development requirements, the last two suggested.
+
+### Changed
+
+- Requires `tilttek/activity` 0.1.2.
+
 ## 0.2.2-alpha - 2026-12-08
 
 ### Changed
@@ -62,8 +83,9 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
   connection.
 - `TilttekActivityBundle`, alias `tilttek_activity`: the store (`doctrine` or `memory`), the DBAL connection, the
   declared verbs, checked when the container is compiled, the batch size, how the projections follow the journal —
-  `live` in the request by default, `messenger` or `manual` —, the bus of their messages, the window a gesture's
-  moment must fall in (`dates.past`, `dates.ahead`) and the kind of a member reference. The journal and the checkpoints in memory are tagged `kernel.reset`.
+  `live` in the request by default, `messenger` or `manual` —, the bus of their messages, the window a gesture's moment
+  must fall in (`dates.past`, `dates.ahead`) and the kind of a member reference. The journal and the checkpoints in
+  memory are tagged `kernel.reset`.
 - Services: `Journal` with the application's clock, the declared verbs and the observers tagged
   `tilttek_activity.observer`; `Projections` from the services tagged `tilttek_activity.projection`; `Projector`;
   `LiveProjections`; projections and observers autoconfigured by their interfaces.

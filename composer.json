@@ -23,7 +23,7 @@
         "php": ">=8.5",
         "doctrine/dbal": "^4.6",
         "phil/resource": "^0.1@dev",
-        "phil/url": "^0.1.6@dev",
+        "phil/url": "^0.2@dev",
         "psr/clock": "^1.0",
         "symfony/clock": "^8.2",
         "symfony/config": "^8.2",
@@ -37,10 +37,10 @@
         "symfony/console": "^8.2",
         "symfony/event-dispatcher": "^8.2",
         "symfony/framework-bundle": "^8.2",
-        "symfony/http-kernel": "^8.2",
+        "symfony/http-kernel": "^8.2.2",
         "symfony/messenger": "^8.2",
         "symfony/remote-event": "^8.2",
-        "symfony/webhook": "^8.2",
+        "symfony/webhook": "^8.2.2",
         "symfony/yaml": "^8.2"
     },
     "suggest": {

@@ -23,7 +23,7 @@
         "php": ">=8.5",
         "doctrine/dbal": "^4.6",
         "phil/resource": "^0.1@dev",
-        "phil/url": "^0.2@dev",
+        "phil/url": "^0.2@dev || ^0.3@dev",
         "psr/clock": "^1.0",
         "symfony/clock": "^8.2",
         "symfony/config": "^8.2",
@@ -42,6 +42,9 @@
         "symfony/remote-event": "^8.2",
         "symfony/webhook": "^8.2.2",
         "symfony/yaml": "^8.2"
+    },
+    "conflict": {
+        "symfony/webhook": "<8.2.2"
     },
     "suggest": {
         "doctrine/orm": "To add the journal's tables to the schema the ORM generates, and so to the migrations",

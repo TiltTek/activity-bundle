@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=29f216920c8138dcf100cc2ccebfa938e81e236c84aaa7574f27ec724bd77dd6 -->
+<!-- phil-dev source-sha256=a9362cfbfe377e4f99097f692213f43e11710ee8a56436c8e1463cb10c93c528 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `tilttek/activity-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.5-alpha - 2026-12-18
+
+### Modifié
+
+- Accepte `phil/url` 0.3, la version mineure qu'ouvre sa branche principale, ainsi que 0.2.
+
+### Sécurité
+
+- Refuse `symfony/webhook` avant la 8.2.2 quand il est installé : le paquet s'en sert à l'exécution quand l'application
+  l'a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont
+  plus acceptées. Les avis corrigés : `symfony/webhook` `CVE-2026-149651`.
 
 ## 0.2.4-alpha - 2026-12-16
 

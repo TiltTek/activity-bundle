@@ -58,8 +58,21 @@ final class ActivityConfigurationTest extends TestCase
 
     private ?string $file = null;
 
+    private string|false $columns = false;
+
+    /**
+     * SymfonyStyle wraps its blocks at the terminal's width: the sentences looked for stay on one line at 120 columns.
+     */
+    protected function setUp(): void
+    {
+        $this->columns = getenv('COLUMNS');
+        putenv('COLUMNS=120');
+    }
+
     protected function tearDown(): void
     {
+        putenv(false === $this->columns ? 'COLUMNS' : 'COLUMNS='.$this->columns);
+
         if (null !== $this->file && is_file($this->file)) {
             unlink($this->file);
         }
@@ -112,10 +125,23 @@ final class ActivityConfigurationTest extends TestCase
             'The verb "news.*" is declared here only.',
             'The rule of "game.scored" differs.',
             'The rule of "level.reached" is there only.',
-            'The subscription "discord" differs.',
+            'The subscription "discord" asks for the members\' consent here, not there.',
             'The subscription "stats-2" is here only.',
             'The subscription "zulip" is there only.',
         ], $here->differences($there));
+    }
+
+    public function testTheDifferencesOfASubscriptionSayWhichSideAsksForConsent(): void
+    {
+        $with = static fn (bool $consent, string ...$verbs): ActivityConfiguration => new ActivityConfiguration(Verbs::of([]), ['discord' => ['verbs' => array_values($verbs), 'consent' => $consent]]);
+
+        self::assertSame(['The subscription "discord" asks for the members\' consent there, not here.'], $with(false, 'game.*')->differences($with(true, 'game.*')));
+        self::assertSame(['The subscription "discord" receives other verbs there.'], $with(true, 'game.*')->differences($with(true, 'news.*')));
+        self::assertSame([
+            'The subscription "discord" asks for the members\' consent here, not there.',
+            'The subscription "discord" receives other verbs there.',
+        ], $with(true, 'game.*')->differences($with(false, 'news.*')));
+        self::assertSame([], $with(true, 'game.*')->differences($with(true, 'game.*')));
     }
 
     public function testTheImportGivesTheYamlThatDeclaresTheSame(): void
@@ -183,9 +209,9 @@ final class ActivityConfigurationTest extends TestCase
     {
         $tester = new CommandTester($this->application($this->verbs(), [])->find('tilttek:activity:import-configuration'));
 
-        self::assertSame(1, $tester->execute(['file' => __DIR__.'/missing.json']));
+        self::assertSame(1, $tester->execute(['file' => '/missing.json']));
         self::assertStringContainsString('cannot be read.', $tester->getDisplay());
-        self::assertSame(1, $tester->execute(['file' => __DIR__]));
+        self::assertSame(1, $tester->execute(['file' => '/']));
         self::assertStringContainsString('cannot be read.', $tester->getDisplay());
         self::assertSame(1, $tester->execute(['file' => $this->written('[]')]));
         self::assertStringContainsString('The file is not a configuration of tilttek/activity', $tester->getDisplay());

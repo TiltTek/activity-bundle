@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b99fc1f57185f7f87168593a248fb468739c6361dc7b2180e60e30ee78193641 -->
+<!-- phil-dev source-sha256=d80b489afeb27f620e7ed121bb94bfa5ab2762cb2d127b75407fea8f01c58ac2 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,32 @@
 Tous les changements notables de `tilttek/activity-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.1-alpha - 2027-01-01
+
+### Modifié
+
+- Exige `tilttek/activity` 0.2, la version mineure qu'ouvre sa branche principale, et aucune plus ancienne.
+- `tilttek:activity:status` dit « Positions behind », ce qu'elle mesure vraiment, et que les entrées au-dessus d'une
+  position manquante ne comptent pas avant la fin de `gap_wait`. Un script qui lit le titre de la colonne doit suivre.
+- `tilttek:activity:import-configuration` dit de quel côté un abonnement demande le consentement des membres.
+- La documentation dit quoi faire des gestes encore en file quand un membre est effacé, et de celui qu'on renvoie et dont
+  ce membre était l'objet, et d'effacer le journal avant ce qui en a été dérivé.
+
+### Corrigé
+
+- Deux rattrapages d'une projection au même moment, par deux requêtes, deux *workers* ou une commande, n'appliquent plus
+  deux fois les mêmes entrées : `lock_factory` nomme la fabrique de verrous de Symfony qui les sépare, `lock.factory` par
+  défaut. `symfony/lock` est maintenant exigé. Avec plusieurs serveurs, donnez-lui un magasin qu'ils partagent.
+- L'envoi d'un webhook dont l'entrée a été effacée à la fin du journal n'est plus repris sans fin : le `max_retries` du
+  transport s'applique, et chaque reprise attend `gap_wait`.
+- `tilttek:activity:catch-up` continue après l'échec d'une projection, la nomme et se termine en erreur.
+- Les commandes écrivent « 1 entry applied. » au singulier.
+
+### Sécurité
+
+- L'export d'un membre ne perd plus ses dernières entrées quand un autre membre a été effacé, ou une transaction
+  annulée, quelques secondes avant.
 
 ## 0.3.0-alpha - 2026-12-29
 
